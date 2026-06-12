@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "IME Enter Guard",
+  "version": "1.0.0",
+  "description": "日本語などのIME変換中に押したEnterで送信されてしまうのを防ぎます。変換確定のEnterはサイト側の送信処理に届きません。",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
