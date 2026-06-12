@@ -19,14 +19,14 @@ ChatGPT / Claude などの AI チャット系をはじめ、「変換確定のEn
 最優先に捕捉します。Enterキーが押されたとき、IME変換中であれば
 `stopImmediatePropagation()` でサイト側のハンドラに届く前に止めます。
 
-変換中かどうかの判定は、環境差を吸収するため3重にチェックしています。
+変換中かどうかは `KeyboardEvent.isComposing` と `keyCode === 229`
+（変換中Enterのレガシー判定）で判定します。
 
-- `KeyboardEvent.isComposing`
-- `keyCode === 229`（変換中Enterのレガシー判定）
-- `compositionstart` / `compositionend` で管理する自前フラグ
-
-さらに、一部環境で「確定Enter」の `keyup` が `compositionend` の直後に
-来る挙動に備え、確定直後のごく短時間（10ms）も末尾Enterを抑止します。
+サイトによっては「確定Enter」の `keyup`（このとき `isComposing` は
+すでに `false` に戻っている）で送信するため、変換中Enterの `keydown` を
+止めた時点で「次の末尾Enterを1回だけ止める」よう予約し、その `keyup` を
+吸収します。これは同じ物理キー押下に続いて必ず発火するため、タイマーや
+秒数の決め打ちは不要です。本物の送信Enterは別の押下なので素通りします。
 
 ## インストール（開発者モード）
 
